@@ -1,0 +1,25 @@
+name: Build-test-deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    steps: 
+      - name: Checkout the java code
+        uses: actions/checkout@v4
+      - name: Install the java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
+      - name: build Java application
+        run: mvn clean package -DskipTests
+
+      - name: Run tests
+        run: mvn test
